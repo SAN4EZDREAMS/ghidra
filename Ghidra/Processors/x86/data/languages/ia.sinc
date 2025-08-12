@@ -4284,8 +4284,8 @@ define pcodeop ptwrite;
 
 :PUSH simm16_16    is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0x68; simm16_16    { tmp:2=simm16_16; push22(tmp); }
 :PUSH simm16_16    is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0x68; simm16_16    { tmp:2=simm16_16; push42(tmp); }
-:PUSH imm32        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0x68; imm32     { tmp:4=imm32; push24(tmp); }
-:PUSH imm32        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0x68; imm32     { tmp:4=imm32; push44(tmp); }
+:PUSH simm16_32    is $(LONGMODE_OFF) & vexMode=0 & addrsize:0 & opsize=1 & byte=0x68; simm16_32    { tmp:4=simm16_32; push24(tmp); }
+:PUSH simm16_32    is $(LONGMODE_OFF) & vexMode=0 & addrsize:1 & opsize=1 & byte=0x68; simm16_32    { tmp:4=simm16_32; push44(tmp); }
 @ifdef IA64
 :PUSH simm16_16    is $(LONGMODE_ON) & vexMode=0 & opsize=0 & byte=0x68; simm16_16    { tmp:2=simm16_16; push82(tmp); }
 :PUSH simm32_64    is $(LONGMODE_ON) & vexMode=0 &            byte=0x68; simm32_64    { tmp:8=simm32_64; push88(tmp); }
